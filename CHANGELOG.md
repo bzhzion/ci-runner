@@ -12,8 +12,13 @@ L'historique git reste la source de vérité pour ce qui précède.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-20
+
 ### Ajouté
 
+- **`libasound2-dev`** (ALSA) : la bibliothèque MIDI de Magic OSC (`midir`) en a besoin pour compiler
+  sous Linux, et le build ARM64 natif de Magic OSC passe désormais par ce runner. Le job ne peut pas
+  l'installer lui-même : l'utilisateur `runner` n'a pas `sudo`.
 - **Analyse de securite** (`.github/workflows/securite.yml`, workflow partage `security-scan.yml`) : failles connues des dependances et des images, deux fois par semaine et a chaque push ; une faille nouvelle ou une panne part en notification ntfy.
 
 ### Modifié
