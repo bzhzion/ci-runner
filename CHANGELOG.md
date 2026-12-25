@@ -12,6 +12,18 @@ L'historique git reste la source de vérité pour ce qui précède.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-25
+
+### Sécurité
+
+- **`apt-get upgrade` à chaque build de l'image** : relevé par le sondage CI sécurité quotidien
+  (25 CRITICAL, ~240 HIGH nouvelles, toutes sur `linux-libc-dev`). Même défaut que
+  `bzhzion/runner` avant son v0.3.0 (2026-12-24) : le `Dockerfile` ne lançait jamais
+  `apt-get upgrade`, le rebuild hebdomadaire ne corrigeait donc rien côté paquets système.
+  Contrairement à `runner`, pas besoin d'un `ARG` de cache-busting : le rebuild hebdomadaire
+  (cron) et le déclenchement manuel avec `no_cache: true` ignorent déjà tout le cache Docker
+  (`build.yml`).
+
 ### Modifié
 
 - Adresse du siège de l'association : 2 rue Maria Casarès, 69100 Villeurbanne (nouveau SIRET 488 930 819 00047).

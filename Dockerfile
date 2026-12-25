@@ -73,6 +73,18 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
     && chmod -R a+w "$RUSTUP_HOME" "$CARGO_HOME" \
     && rustc --version && cargo --version
 
+# Correctifs de securite de TOUS les paquets installes (base comprise)
+#
+# Ajoute le 2026-12-25, meme defaut que bzhzion/runner avant son v0.3.0 : les paquets restaient
+# aux versions de l'image de base `myoung34/github-runner`, laissant trainer les failles
+# HIGH/CRITICAL deja corrigees par Ubuntu cote `linux-libc-dev` (en-tetes noyau, sans risque reel
+# dans un conteneur qui tourne sur le noyau de l'hote, mais qui gonflaient le scan Trivy sans
+# raison). Pas besoin ici de l'invalider par un ARG comme sur `bzhzion/runner` : le rebuild
+# hebdomadaire (cron) et le declenchement manuel avec `no_cache: true` ignorent deja tout le
+# cache Docker (voir `build.yml`), cette couche est donc rejouee en entier a chaque fois.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 # Repertoires de cache persistables via volume
 RUN mkdir -p /home/runner/.cache/Nuitka \
              /home/runner/.cache/pip \
